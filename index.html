@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUEST — Defeat Your Day</title>
+<style>
+
+:root {
+  --bg: #090d19;
+  --panel: #111a2d;
+  --panel2: #16223a;
+  --ink: #edf3ff;
+  --muted: #8290ad;
+  --line: #263552;
+  --blue: #65d8ff;
+  --green: #76e0ae;
+  --red: #ff657d;
+  --gold: #ffd36a;
+  --shadow: 0 18px 50px #0007;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: Inter, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  background:
+    radial-gradient(ellipse at 50% -20%, #263b68 0, transparent 48%),
+    linear-gradient(145deg, #090d19, #0d1425 55%, #111027);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .16;
+  background-image:
+    linear-gradient(#52658a22 1px, transparent 1px),
+    linear-gradient(90deg, #52658a22 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+}
+
+.app {
+  position: relative;
+  max-width: 1120px;
+  margin: auto;
+  padding: 28px 24px 60px;
+}
+
+/* HEADER */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #ffffff18;
+}
+
+.brand {
+  font-weight: 950;
+  letter-spacing: 3px;
+  font-size: 19px;
+  text-shadow: 0 0 22px #65d8ff55;
+}
+
+.brand span {
+  color: var(--blue);
+}
+
+.date {
+  color: #9ba9c5;
+  font-size: 12px;
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 16px;
+  padding: 28px 30px;
+  background: linear-gradient(
+    115deg,
+    #1c3154,
+    #17233e 58%,
+    #241d42
+  );
+  border: 1px solid #5b78a866;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.hero::after {
+  content: "⚔";
+  position: absolute;
+  right: 27%;
+  top: -38px;
+  font-size: 180px;
+  color: #ffffff08;
+  transform: rotate(-15deg);
+  pointer-events: none;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 10px 0 8px;
+  font-size: clamp(24px, 4vw, 34px);
+  letter-spacing: -1.2px;
+  text-shadow: 0 3px 18px #0005;
+}
+
+.sub {
+  color: #aebbd4;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.progress-wrap {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 240px;
+  padding: 15px;
+  background: #0b1428a8;
+  border: 1px solid #ffffff20;
+  border-radius: 14px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: #aebbd4;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.progress-label b {
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.bar {
+  height: 9px;
+  overflow: hidden;
+  background: #263653;
+  border: 1px solid #ffffff16;
+  border-radius: 2px;
+}
+
+.fill {
+  height: 100%;
+  background: linear-gradient(90deg, #39b9f2, #8ae6ff);
+  box-shadow: 0 0 14px #65d8ff99;
+  transition: width .4s;
+}
+
+/* STATUS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.stat {
+  position: relative;
+  padding: 15px 18px;
+  background: linear-gradient(145deg, #141f35, #10182a);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 8px 25px #0003;
+}
+
+.stat::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  bottom: 13px;
+  left: 0;
+  width: 3px;
+  background: var(--blue);
+  box-shadow: 0 0 10px #65d8ff77;
+}
+
+.stat:nth-child(2)::before {
+  background: var(--gold);
+  box-shadow: 0 0 10px #ffd36a77;
+}
+
+.stat:nth-child(3)::before {
+  background: var(--red);
+  box-shadow: 0 0 10px #ff657d77;
+}
+
+.stat small {
+  color: #8797b5;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.stat strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 25px;
+  letter-spacing: -.7px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* QUEST SECTION */
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 13px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: .4px;
+}
+
+.hint {
+  color: #8190ad;
+  font-size: 11px;
+}
+
+/* ADD QUEST */
+
+.add {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 17px;
+  padding: 10px;
+  background: var(--panel);
+  border: 1px solid #30415f;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.add input {
+  min-width: 0;
+  flex: 1;
+  padding: 11px 12px;
+  color: var(--ink);
+  background: #0b1324;
+  border: 1px solid #2b3b59;
+  border-radius: 9px;
+  outline: 0;
+}
+
+.add input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #65d8ff18;
+}
+
+.add input::placeholder {
+  color: #657491;
+}
+
+.add select,
+.add label input {
+  color: var(--ink) !important;
+  background: #0b1324 !important;
+  border: 1px solid #2b3b59 !important;
+}
+
+.add label {
+  white-space: nowrap;
+}
+
+.add button,
+.primary {
+  height: 42px;
+  padding: 0 17px;
+  color: #061326;
+  font-weight: 900;
+  background: linear-gradient(135deg, #39b9ef, #4389ee);
+  border-radius: 9px;
+  box-shadow: 0 5px 18px #329ce944;
+}
+
+/* MONSTER QUEST CARDS */
+
+.quest-list {
+  display: grid;
+  gap: 11px;
+}
+
+.quest {
+  position: relative;
+  display: grid;
+  grid-template-columns: 76px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  overflow: hidden;
+  padding: 15px 17px;
+  background: linear-gradient(110deg, #151f34, #10192b);
+  border: 1px solid #2a3a58;
+  border-radius: 15px;
+  box-shadow: 0 10px 28px #0003;
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+
+.quest::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: #385a84;
+}
+
+.quest:hover {
+  transform: translateY(-2px);
+  border-color: #5276a5;
+  box-shadow: 0 14px 32px #0005;
+}
+
+/* MONSTER SPRITE */
+
+.sprite {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle, #293e60, #10192b 70%);
+  border: 1px solid #405477;
+  border-radius: 12px;
+  box-shadow: inset 0 0 20px #65d8ff12;
+}
+
+.sprite svg {
+  width: 62px;
+  height: 62px;
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+  filter: drop-shadow(0 4px 7px #0008);
+}
+
+.quest-title {
+  font-size: 15px;
+  font-weight: 850;
+  letter-spacing: .1px;
+}
+
+.quest-meta {
+  margin-top: 5px;
+  color: #8292b0;
+  font-size: 10px;
+  letter-spacing: .3px;
+}
+
+/* MONSTER HP */
+
+.hp-line {
+  display: flex;
+  justify-content: space-between;
+  margin: 12px 0 6px;
+  color: #9aa9c4;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.hp-line b {
+  color: #ff8999;
+}
+
+.hp {
+  height: 8px;
+  overflow: hidden;
+  background: #30364a;
+  border: 1px solid #ffffff12;
+  border-radius: 2px;
+}
+
+.hp > div {
+  height: 100%;
+  background: linear-gradient(90deg, #ff496d, #ff9a79);
+  box-shadow: 0 0 10px #ff657d88;
+  transition: width .5s;
+}
+
+/* QUEST ACTIONS */
+
+.quest-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.timer {
+  min-width: 52px;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.smallbtn {
+  padding: 9px 12px;
+  color: #8ce5ff;
+  font-size: 11px;
+  font-weight: 850;
+  white-space: nowrap;
+  background: #173c55;
+  border: 1px solid #326785;
+  border-radius: 8px;
+}
+
+.smallbtn.pause {
+  color: #ffd1a0;
+  background: #3b3040;
+  border-color: #70506a;
+}
+
+.smallbtn.delete {
+  padding: 8px;
+  color: #7786a3;
+  background: transparent;
+  border: 0;
+}
+
+.smallbtn.delete:hover {
+  color: #ff7188;
+}
+
+.empty {
+  padding: 38px 20px;
+  color: #8c9bb7;
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: center;
+  background: var(--panel);
+  border: 1px dashed #405477;
+  border-radius: 15px;
+}
+
+/* FINAL BOSS */
+
+.boss {
+  display: none;
+  position: relative;
+  overflow: hidden;
+  margin-top: 28px;
+  padding: 30px;
+  color: #fff;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 0, #54305d, #17162c 65%);
+  border: 1px solid #a65b9c;
+  border-radius: 20px;
+  box-shadow: 0 0 45px #bd4e9b22;
+}
+
+.boss.show {
+  display: block;
+  animation: fadeIn .7s ease;
+}
+
+.boss .eyebrow {
+  color: #ffb4df;
+}
+
+.boss h2 {
+  margin: 8px 0;
+  font-size: 25px;
+}
+
+.boss p {
+  color: #c6b5d0;
+  font-size: 13px;
+}
+
+.boss-sprite {
+  margin: 14px;
+  font-size: 74px;
+  filter: drop-shadow(0 0 20px #d76cff);
+}
+
+.bossbar {
+  max-width: 420px;
+  height: 12px;
+  overflow: hidden;
+  margin: 15px auto 22px;
+  background: #49334f;
+  border-radius: 2px;
+}
+
+.bossbar div {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #a66cff, #ff6688);
+  box-shadow: 0 0 14px #e77bff;
+  transition: width 1.2s;
+}
+
+.finish {
+  padding: 14px 24px;
+  color: #28182a;
+  font-weight: 950;
+  letter-spacing: 1px;
+  background: linear-gradient(135deg, #ffe18a, #ffad59);
+  border-radius: 9px;
+  box-shadow: 0 0 22px #ffbf5a55;
+}
+
+/* VICTORY SCREEN */
+
+.victory {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: #fff;
+  text-align: center;
+  background: #080b16f5;
+}
+
+.victory.show {
+  display: flex;
+  animation: fadeIn .4s;
+}
+
+.victory-card {
+  max-width: 520px;
+  padding: 42px 30px;
+  background: linear-gradient(145deg, #182744, #11172a);
+  border: 1px solid #526a9a;
+  border-radius: 22px;
+  box-shadow: 0 0 80px #4daeff22;
+}
+
+.victory .slash {
+  font-size: 86px;
+  animation: strike .65s ease both;
+}
+
+.victory h1 {
+  margin: 12px 0;
+  color: var(--gold);
+  font-size: clamp(36px, 8vw, 66px);
+  letter-spacing: 2px;
+}
+
+.victory p {
+  color: #c3c8d7;
+}
+
+.victory button {
+  margin-top: 20px;
+  padding: 13px 22px;
+  color: #071322;
+  font-weight: 900;
+  background: var(--blue);
+  border-radius: 9px;
+}
+
+/* FOOTER */
+
+footer {
+  margin-top: 34px;
+  color: #596986;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes strike {
+  0% {
+    transform: translateX(-100px) rotate(-35deg) scale(.5);
+    opacity: 0;
+  }
+  65% {
+    transform: translateX(12px) rotate(8deg) scale(1.2);
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* ENEMY EMPTY STATE & TRANSITIONS */
+.battle-stage.no-enemy .enemy-area { display: none; }
+.battle-empty {
+  display: none;
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  z-index: 2;
+  width: min(90%, 360px);
+  transform: translate(-50%, -50%);
+  color: #d4e0ef;
+  text-align: center;
+  text-shadow: 0 2px 8px #000;
+}
+.battle-stage.no-enemy .battle-empty { display: block; animation: fadeIn .45s ease both; }
+.battle-empty .empty-icon { margin-bottom: 10px; color: #9eb3ca; font-size: 32px; opacity: .8; }
+.battle-empty strong { display: block; font-size: 16px; letter-spacing: 1px; }
+.battle-empty span { display: block; margin-top: 8px; color: #aabbd0; font-size: 11px; line-height: 1.6; }
+.enemy-area.enemy-exit { animation: enemyExit .38s ease-in forwards; }
+.enemy-area.enemy-enter { animation: enemyEnter .48s ease-out both; }
+@keyframes enemyExit {
+  to { opacity: 0; transform: translate(-50%, 28px) scale(.72); filter: blur(3px); }
+}
+@keyframes enemyEnter {
+  from { opacity: 0; transform: translate(-50%, -22px) scale(.72); filter: blur(3px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); filter: blur(0); }
+}
+
+/* QUEST PROGRESS BACKDROP */
+.quest-progress-backdrop {
+  position: absolute;
+  top: 62px;
+  left: 20px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: min(260px, 42%);
+  max-height: 205px;
+  overflow: hidden;
+  padding: 10px 12px;
+  background: linear-gradient(110deg, #081323a8, #101a2b55);
+  border: 1px solid #a9c5df24;
+  border-radius: 10px;
+  box-shadow: 0 5px 22px #0003;
+  opacity: .78;
+  pointer-events: none;
+  backdrop-filter: blur(3px);
+}
+.quest-progress-heading {
+  color: #a9c6dc;
+  font-size: 8px;
+  font-weight: 950;
+  letter-spacing: 1.7px;
+}
+.quest-progress-item { min-width: 0; }
+.quest-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+  color: #d5e1ee;
+  font-size: 9px;
+  font-weight: 750;
+  text-shadow: 0 1px 4px #000;
+}
+.quest-progress-label span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.quest-progress-label span:last-child { color: #8ee2ff; font-variant-numeric: tabular-nums; }
+.quest-progress-track {
+  height: 5px;
+  overflow: hidden;
+  background: #d8e6f022;
+  border: 1px solid #d8e6f022;
+  border-radius: 10px;
+}
+.quest-progress-track div {
+  height: 100%;
+  background: linear-gradient(90deg, #4eb8ed, #9beaff);
+  box-shadow: 0 0 9px #65d8ff88;
+  transition: width .45s ease;
+}
+.quest-progress-item.is-complete .quest-progress-track div {
+  background: linear-gradient(90deg, #62c995, #b0f2c9);
+}
+
+/* FINAL BOSS EXECUTION */
+.boss { display: none !important; }
+.final-boss-scene {
+  display: none;
+  position: absolute;
+  inset: 62px 0 70px;
+  z-index: 3;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  pointer-events: none;
+}
+.battle-stage.final-boss-mode .final-boss-scene { display: flex; }
+.battle-stage.final-boss-mode .enemy-area,
+.battle-stage.final-boss-mode .battle-empty { display: none !important; }
+.final-boss-title {
+  color: #ffb9df;
+  font-size: 9px;
+  font-weight: 950;
+  letter-spacing: 3px;
+  text-shadow: 0 2px 8px #000;
+}
+.final-boss-name {
+  margin-top: 5px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 950;
+  text-shadow: 0 2px 8px #000;
+}
+.final-boss-hp-wrap { width: min(360px, 68%); margin-top: 9px; }
+.final-boss-hp {
+  height: 13px;
+  padding: 2px;
+  background: #211526;
+  border: 1px solid #ff9bd2;
+  box-shadow: 0 0 18px #d75aa755;
+}
+.final-boss-hp div {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #a34fe0, #ff6b9e);
+  box-shadow: 0 0 12px #f477c9;
+  transition: width 1.1s cubic-bezier(.2,.8,.2,1);
+}
+.final-boss-hp-wrap span {
+  display: block;
+  margin-top: 4px;
+  color: #ffd2e8;
+  font-size: 9px;
+  font-weight: 900;
+  text-align: right;
+}
+.final-boss-sprite {
+  margin-top: 5px;
+  color: #f1c5ff;
+  font-size: clamp(82px, 13vw, 128px);
+  line-height: 1.1;
+  filter: drop-shadow(0 0 22px #d66bff99);
+  transform-origin: 50% 75%;
+}
+.final-boss-caption {
+  margin-top: 2px;
+  color: #f1d8ee;
+  font-size: 11px;
+  font-weight: 800;
+  text-shadow: 0 2px 6px #000;
+}
+.battle-stage.boss-intro .final-boss-sprite { animation: bossAppear .75s cubic-bezier(.2,.8,.2,1) both; }
+.battle-stage.boss-strike .player-sprite { animation: heroFinalStrike .75s ease-in-out both !important; }
+.battle-stage.boss-strike .battle-effects { animation: slashEffect .65s ease both; opacity: 1; }
+.battle-stage.boss-defeated .final-boss-sprite { animation: bossFall .95s ease-in forwards; }
+.battle-stage.boss-defeated .final-boss-hp div { width: 0 !important; }
+@keyframes bossAppear {
+  0% { opacity: 0; transform: translateY(-45px) scale(.45); filter: blur(8px) drop-shadow(0 0 0 transparent); }
+  70% { opacity: 1; transform: translateY(8px) scale(1.12); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes heroFinalStrike {
+  0% { transform: translateY(0) translateX(0); }
+  35% { transform: translateY(-22px) translateX(18px) rotate(8deg); }
+  65% { transform: translateY(-4px) translateX(-8px) rotate(-10deg) scale(1.08); }
+  100% { transform: translateY(0) translateX(0); }
+}
+@keyframes bossFall {
+  0% { opacity: 1; transform: scale(1) rotate(0); filter: drop-shadow(0 0 24px #e77bff); }
+  35% { opacity: 1; transform: scale(1.22) rotate(-8deg); }
+  100% { opacity: 0; transform: translateY(85px) scale(.25) rotate(28deg); filter: blur(8px); }
+}
+.battle-stage.final-boss-mode .quest-progress-backdrop { opacity: .24; }
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  .app {
+    padding: 20px 13px 42px;
+  }
+
+  .hero {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 22px;
+  }
+
+  .progress-wrap {
+    width: 100%;
+  }
+
+  .stats {
+    gap: 7px;
+  }
+
+  .stat {
+    padding: 13px;
+  }
+
+  .stat strong {
+    font-size: 21px;
+  }
+
+  .quest {
+    grid-template-columns: 58px 1fr;
+    gap: 11px;
+    padding: 12px;
+  }
+
+  .sprite {
+    width: 58px;
+    height: 58px;
+  }
+
+  .quest-actions {
+    grid-column: 2;
+    justify-content: flex-end;
+  }
+
+  .add {
+    flex-wrap: wrap;
+  }
+
+  .add input {
+    flex-basis: 100%;
+  }
+
+  .add select {
+    height: 40px;
+  }
+
+  .add label {
+    flex: 1;
+  }
+
+  .add button {
+    height: 42px;
+    flex: 1;
+  }
+}
+
+@media (max-width: 430px) {
+  .hint {
+    display: none;
+  }
+
+  .quest-actions {
+    flex-wrap: wrap;
+  }
+
+  .timer {
+    min-width: auto;
+  }
+
+  .add label {
+    font-size: 11px !important;
+  }
+
+  .add label input {
+    width: 43px !important;
+  }
+}
+
+/* MAIN RPG BATTLE SCREEN */
+
+.battle-stage {
+  height: 510px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 22px;
+  background: linear-gradient(#101b38, #263a56 60%, #172a32);
+  border: 1px solid #405577;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px #0008;
+  isolation: isolate;
+}
+
+.battle-top {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  right: 20px;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  color: #c5d8ed;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.battle-scenery {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.moon {
+  position: absolute;
+  top: 70px;
+  right: 18%;
+  width: 65px;
+  height: 65px;
+  background: #d9e6cb;
+  border-radius: 50%;
+  box-shadow: 0 0 45px #d9e6cb55;
+}
+
+.mountain {
+  position: absolute;
+  bottom: 150px;
+  width: 0;
+  height: 0;
+  border-left: 180px solid transparent;
+  border-right: 180px solid transparent;
+  border-bottom: 210px solid #243a50;
+}
+
+.mountain-back {
+  left: 5%;
+  opacity: .8;
+}
+
+.mountain-front {
+  right: -5%;
+  border-bottom-color: #1b3044;
+  transform: scale(1.2);
+}
+
+.tree {
+  position: absolute;
+  bottom: 110px;
+  font-size: 90px;
+  filter: brightness(.55);
+}
+
+.tree-left {
+  left: 3%;
+}
+
+.tree-right {
+  right: 4%;
+}
+
+.ground {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(#344c3d, #152b2b);
+  border-top: 3px solid #49604b;
+}
+
+.ground::after {
+  content: "";
+  position: absolute;
+  inset: 15px 0 0;
+  opacity: .25;
+  background-image:
+    radial-gradient(#a2b58b 1px, transparent 1px);
+  background-size: 24px 22px;
+}
+
+/* ENEMY */
+
+.enemy-area {
+  position: absolute;
+  top: 95px;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+}
+
+.enemy-info {
+  width: 210px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.enemy-name {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 950;
+  letter-spacing: 1.5px;
+  text-shadow: 0 2px 5px #000;
+  margin-bottom: 7px;
+}
+
+.enemy-hp {
+  height: 11px;
+  padding: 2px;
+  background: #261d2b;
+  border: 1px solid #ff8c9a;
+  border-radius: 2px;
+}
+
+.enemy-hp div {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #e83955, #ff8a75);
+  transition: width .5s;
+}
+
+.enemy-hp-text {
+  margin-top: 5px;
+  color: #ffc4c8;
+  font-size: 10px;
+  font-weight: 800;
+  text-shadow: 0 2px 4px #000;
+}
+
+.battle-monster {
+  width: 150px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+  font-size: 100px;
+  filter: drop-shadow(0 12px 10px #0008);
+  animation: monsterIdle 2s ease-in-out infinite;
+}
+
+.battle-monster svg {
+  width: 140px;
+  height: 140px;
+  image-rendering: pixelated;
+  overflow: visible;
+}
+
+.monster-shadow,
+.player-shadow {
+  width: 110px;
+  height: 18px;
+  margin-top: -5px;
+  background: #0008;
+  border-radius: 50%;
+  filter: blur(5px);
+}
+
+/* PLAYER */
+
+.player-area {
+  position: absolute;
+  bottom: 85px;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+}
+
+.player-sprite {
+  height: 155px;
+  filter: drop-shadow(0 8px 8px #0008);
+  animation: playerIdle 2.5s ease-in-out infinite;
+}
+
+.player-sprite svg {
+  width: 125px;
+  height: 155px;
+  image-rendering: pixelated;
+}
+
+.player-label {
+  margin-top: 4px;
+  color: #b8d8ed;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 4px #000;
+}
+
+/* BATTLE UI */
+
+.battle-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 22px;
+  background: linear-gradient(90deg, #10192bea, #1a2540ed);
+  border-top: 1px solid #ffffff22;
+}
+
+.battle-status {
+  color: #65d8ff;
+  font-size: 9px;
+  font-weight: 950;
+  letter-spacing: 2px;
+}
+
+.battle-bottom h2 {
+  margin: 5px 0 0;
+  font-size: 15px;
+}
+
+.battle-progress {
+  width: 180px;
+  flex-shrink: 0;
+  color: #ffd36a;
+  font-size: 12px;
+  font-weight: 900;
+  text-align: right;
+}
+
+.battle-progress-bar {
+  height: 7px;
+  margin-top: 7px;
+  overflow: hidden;
+  background: #34435d;
+  border-radius: 2px;
+}
+
+.battle-progress-bar div {
+  width: 0;
+  height: 100%;
+  background: #65d8ff;
+  box-shadow: 0 0 12px #65d8ff;
+  transition: width .5s;
+}
+
+.battle-effects {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  z-index: 5;
+  color: #ffe18a;
+  font-size: 60px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(.3) rotate(-30deg);
+}
+
+.battle-stage.is-fighting .battle-effects {
+  animation: slashEffect .8s ease infinite;
+}
+
+.battle-stage.is-fighting .battle-monster {
+  animation: monsterHit .65s ease-in-out infinite;
+}
+
+.battle-stage.is-fighting .player-sprite {
+  animation: playerAttack .8s ease-in-out infinite;
+}
+
+@keyframes monsterIdle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes playerIdle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes monsterHit {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px) rotate(-5deg); }
+  75% { transform: translateX(8px) rotate(5deg); }
+}
+
+@keyframes playerAttack {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  40% { transform: translateY(-9px) rotate(4deg); }
+  60% { transform: translateY(0) rotate(-4deg); }
+}
+
+@keyframes slashEffect {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.3) rotate(-30deg);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.3) rotate(15deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.8) rotate(30deg);
+  }
+}
+
+@media(max-width:600px) {
+  .quest-progress-backdrop { top: 56px; left: 10px; width: 39%; max-height: 185px; padding: 7px 8px; gap: 6px; }
+  .quest-progress-label { font-size: 8px; }
+  .final-boss-scene { inset: 62px 0 72px; }
+  .final-boss-hp-wrap { width: 72%; }
+  .final-boss-caption { max-width: 90%; font-size: 9px; }
+
+  .battle-stage {
+    height: 470px;
+  }
+
+  .enemy-area {
+    top: 90px;
+  }
+
+  .battle-monster {
+    width: 120px;
+    height: 120px;
+  }
+
+  .battle-monster svg {
+    width: 115px;
+    height: 115px;
+  }
+
+  .player-area {
+    bottom: 88px;
+  }
+
+  .player-sprite {
+    height: 130px;
+  }
+
+  .player-sprite svg {
+    width: 105px;
+    height: 130px;
+  }
+
+  .battle-bottom {
+    padding: 13px;
+  }
+
+  .battle-bottom h2 {
+    font-size: 12px;
+  }
+
+  .battle-progress {
+    width: 105px;
+  }
+
+  .tree {
+    font-size: 60px;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">⚔ QUEST<span>.</span></div><div class="date" id="today"></div></header>
+
+<section class="battle-stage" id="battleStage">
+  <div class="battle-top">
+    <span>⚔ FOREST OF QUESTS</span>
+    <span id="stageNumber">STAGE 01</span>
+  </div>
+
+  <div class="battle-scenery">
+    <div class="moon"></div>
+    <div class="mountain mountain-back"></div>
+    <div class="mountain mountain-front"></div>
+    <div class="tree tree-left">🌲</div>
+    <div class="tree tree-right">🌲</div>
+    <div class="ground"></div>
+  </div>
+
+  <div class="quest-progress-backdrop" id="questProgressBackdrop" aria-label="전체 퀘스트 진행도"></div>
+
+  <div class="final-boss-scene" id="finalBossScene" aria-live="polite">
+    <div class="final-boss-title">FINAL BOSS · THE DAY</div>
+    <div class="final-boss-name">오늘의 마지막 도전</div>
+    <div class="final-boss-hp-wrap">
+      <div class="final-boss-hp"><div id="finalBossHp"></div></div>
+      <span id="finalBossHpText">HP 100%</span>
+    </div>
+    <div class="final-boss-sprite" id="finalBossSprite">🐉</div>
+    <div class="final-boss-caption" id="finalBossCaption">모든 퀘스트를 완료했다. 마지막 일격을 준비하라!</div>
+  </div>
+
+  <div class="battle-empty" id="battleEmpty">
+    <div class="empty-icon">✧</div>
+    <strong>현재 대기 중</strong>
+    <span>진행할 퀘스트가 없습니다.<br>새로운 퀘스트를 추가해 모험을 시작하세요.</span>
+  </div>
+
+  <div class="enemy-area">
+    <div class="enemy-info">
+      <div class="enemy-name" id="battleName">SLIME · LV.01</div>
+      <div class="enemy-hp">
+        <div id="battleHp"></div>
+      </div>
+      <div class="enemy-hp-text" id="battleHpText">HP 100 / 100</div>
+    </div>
+
+    <div class="battle-monster" id="battleMonster">👾</div>
+    <div class="monster-shadow"></div>
+  </div>
+
+  <div class="battle-effects" id="battleEffects">⚔</div>
+
+  <div class="player-area">
+    <div class="player-sprite">
+      <svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+        <g shape-rendering="crispEdges">
+          <!-- 머리 -->
+          <rect x="42" y="8" width="36" height="30" fill="#d8a77e"/>
+          <rect x="38" y="5" width="44" height="13" fill="#342b2b"/>
+          <rect x="34" y="14" width="12" height="19" fill="#342b2b"/>
+          <rect x="74" y="14" width="12" height="19" fill="#342b2b"/>
+
+          <!-- 목 -->
+          <rect x="51" y="35" width="18" height="12" fill="#d8a77e"/>
+
+          <!-- 갑옷 / 상체 -->
+          <rect x="31" y="44" width="58" height="43" fill="#31577a"/>
+          <rect x="24" y="49" width="13" height="32" fill="#263f5c"/>
+          <rect x="83" y="49" width="13" height="32" fill="#263f5c"/>
+          <rect x="43" y="47" width="34" height="35" fill="#497ba1"/>
+          <rect x="54" y="48" width="12" height="30" fill="#a9c3ce"/>
+
+          <!-- 망토 -->
+          <path d="M31 58 L18 115 L44 105 L60 120 L76 105 L102 115 L89 58 L78 76 L42 76 Z" fill="#8d344b"/>
+          <rect x="43" y="78" width="34" height="24" fill="#8d344b"/>
+
+          <!-- 팔 -->
+          <rect x="17" y="54" width="14" height="34" fill="#31577a"/>
+          <rect x="89" y="54" width="14" height="34" fill="#31577a"/>
+          <rect x="17" y="83" width="14" height="12" fill="#d8a77e"/>
+          <rect x="89" y="83" width="14" height="12" fill="#d8a77e"/>
+
+          <!-- 허리 -->
+          <rect x="39" y="88" width="42" height="15" fill="#433b36"/>
+          <rect x="53" y="88" width="14" height="12" fill="#e5bd65"/>
+
+          <!-- 다리 -->
+          <rect x="39" y="101" width="18" height="31" fill="#263b55"/>
+          <rect x="63" y="101" width="18" height="31" fill="#263b55"/>
+          <rect x="35" y="128" width="24" height="14" fill="#292a34"/>
+          <rect x="61" y="128" width="24" height="14" fill="#292a34"/>
+
+          <!-- 검 -->
+          <rect x="103" y="55" width="5" height="58" fill="#dcebf2"/>
+          <rect x="98" y="108" width="15" height="5" fill="#d4aa54"/>
+          <rect x="103" y="113" width="5" height="12" fill="#704a30"/>
+        </g>
+      </svg>
+    </div>
+    <div class="player-shadow"></div>
+    <div class="player-label">YOU · ADVENTURER</div>
+  </div>
+
+  <div class="battle-bottom">
+    <div>
+      <span class="battle-status" id="battleStatus">READY FOR BATTLE</span>
+      <h2 id="battleQuestName">첫 번째 퀘스트를 시작하세요</h2>
+    </div>
+    <div class="battle-progress">
+      <span id="battleProgressText">0%</span>
+      <div class="battle-progress-bar">
+        <div id="battleProgress"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="stats"><div class="stat"><small>처치한 몬스터</small><strong id="killed">0</strong></div><div class="stat"><small>오늘 집중한 시간</small><strong id="focused">0분</strong></div><div class="stat"><small>남은 퀘스트</small><strong id="remaining">0</strong></div></section>
+<div class="section-head"><h2>⚔ 진행 중인 퀘스트</h2><span class="hint">타이머가 진행도와 몬스터 HP를 바꿉니다</span></div>
+<form class="add" id="addForm"><input id="taskInput" maxlength="60" placeholder="새 퀘스트 이름을 입력하세요 (예: 경영통계학 공부)" required><select id="modeInput" aria-label="진행 방식" style="border:1px solid var(--line);border-radius:10px;padding:0 9px;background:#fff;color:var(--ink)"><option value="timer">타이머 진행</option><option value="manual">직접 진행도 설정 · 슬라이더</option><option value="count">직접 진행도 설정 · 1/n 카운트</option></select><label id="timeTargetLabel" style="display:flex;align-items:center;gap:5px;color:var(--muted);font-size:12px">목표 <input id="hoursInput" type="number" min="0" max="10" value="0" aria-label="목표 시간" style="width:54px;border:1px solid var(--line);border-radius:9px;padding:9px 5px">시간 <input id="minutesInput" type="number" min="0" max="59" value="25" aria-label="목표 분" style="width:54px;border:1px solid var(--line);border-radius:9px;padding:9px 5px">분</label><label id="countTargetLabel" style="display:none;align-items:center;gap:5px;color:var(--muted);font-size:12px">목표 횟수 <input id="countTargetInput" type="number" min="1" max="1000" value="5" style="width:65px;border:1px solid var(--line);border-radius:9px;padding:9px 5px">회</label><button type="submit">+ 퀘스트 추가</button></form>
+<div class="quest-list" id="questList"></div>
+<section class="boss" id="boss"><div class="eyebrow">FINAL ENCOUNTER</div><h2>모든 퀘스트를 정복했다.</h2><p>마지막 일격으로 오늘의 모험을 마무리하세요.</p><div class="boss-sprite">🐉</div><div style="font-weight:800;font-size:12px;letter-spacing:2px">FINAL BOSS · THE DAY</div><div class="bossbar"><div id="bossHp"></div></div><button class="finish" id="finishBtn">⚡ FINAL STRIKE</button></section>
+<footer>QUEST · 작은 집중이 모여 하루를 완성합니다.</footer>
+</div>
+<div class="victory" id="victory"><div class="victory-card"><div class="slash">⚔️</div><div class="eyebrow">QUEST COMPLETED</div><h1>DAY CLEARED!</h1><p id="victoryText">오늘의 모든 퀘스트를 완료했습니다.</p><button id="closeVictory">오늘의 기록 확인</button></div></div>
+<script>
+const monsters=[
+{n:"슬라임",c:"#67c9a5",type:0},{n:"버섯 정령",c:"#d87979",type:1},{n:"고블린",c:"#83b86a",type:2},{n:"박쥐",c:"#9b8ad5",type:3},{n:"돌 골렘",c:"#929aa8",type:4},{n:"불꽃 정령",c:"#e99a57",type:5}
+];
+function sprite(type,color){const shapes=[
+"0000011100000000,0001111110000000,0011111111000000,0111111111100000,0110111110100000,0111111111100000,0011111111000000,0001111110000000,0000111100000000,0001100110000000,0011000011000000",
+"0000011110000000,0001111111100000,0011111111110000,0111111111111000,0111111111111000,0110111110110000,0111111111111000,0011111111110000,0001111111100000,0001100110000000",
+"0000111111000000,0011111111110000,0111111111111000,0110111110110000,0111111111111000,0011011101100000,0001111111100000,0011111111110000,0110011001100000",
+"0000001100000000,0000111111000000,0011111111110000,0111111111111000,1110111110111100,1111111111111100,0011111111110000,0001100110010000",
+"0000011111000000,0001111111110000,0011111111111000,0111111111111100,0110111110110100,0111111111111100,0011111111111000,0011011111101100,0110011000110010",
+"0000001100000000,0000111111000000,0001111111100000,0011111111110000,0110111110111000,0111111111111000,0011111111110000,0001111111100000,0001100110000000"
+];let rows=shapes[type%shapes.length].split(",");let rects="";rows.forEach((r,y)=>[...r].forEach((v,x)=>{if(v==="1")rects+=`<rect x="${x*4}" y="${y*4}" width="4" height="4" fill="${color}"/>`}));let eyes='<rect x="20" y="16" width="4" height="4" fill="#20232d"/><rect x="36" y="16" width="4" height="4" fill="#20232d"/>';return `<svg viewBox="0 0 64 48" xmlns="http://www.w3.org/2000/svg">${rects}${eyes}</svg>`}
+const KEY="quest-tasks-v1";
+const $=id=>document.getElementById(id);
+function makeMonster(){return {...monsters[Math.floor(Math.random()*monsters.length)]}}
+function normalizeTask(t){
+  if(!t || typeof t!=="object") return null;
+  const monsterValid=t.monster && typeof t.monster.n==="string" &&
+    Number.isInteger(Number(t.monster.type)) && monsters[Number(t.monster.type)%monsters.length];
+  return {
+    ...t,
+    id: t.id ?? (Date.now()+Math.random()),
+    name: String(t.name ?? "새 퀘스트"),
+    target: Math.max(1, Number(t.target)||25),
+    mode: ["manual", "count"].includes(t.mode) ? t.mode : "timer",
+    manualProgress: Math.max(0, Math.min(100, Number(t.manualProgress)||0)),
+    countProgress: Math.max(0, Math.floor(Number(t.countProgress)||0)),
+    countTarget: Math.max(1, Math.min(1000, Math.floor(Number(t.countTarget)||1))),
+    elapsed: Math.max(0, Number(t.elapsed)||0),
+    running: Boolean(t.running),
+    startedAt: t.running && Number.isFinite(Number(t.startedAt)) ? Number(t.startedAt) : null,
+    monster: monsterValid ? {...t.monster, type:Number(t.monster.type)} : makeMonster()
+  };
+}
+let tasks=[];
+try {
+  const stored=JSON.parse(localStorage.getItem(KEY)||"[]");
+  tasks=Array.isArray(stored)?stored.map(normalizeTask).filter(Boolean):[];
+} catch(error) { tasks=[]; }
+let tick=null;
+function save(){localStorage.setItem(KEY,JSON.stringify(tasks))}
+function mins(ms){return Math.floor(ms/60000)}
+function fmt(ms){let s=Math.floor(ms/1000);return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`}
+function progress(t){
+  if(t.mode==="manual") return Math.max(0,Math.min(100,Number(t.manualProgress)||0));
+  if(t.mode==="count") return Math.max(0,Math.min(100,Math.floor((Number(t.countProgress)||0)/Math.max(1,Number(t.countTarget)||1)*100)));
+  const target=Math.max(1,Number(t.target)||1);
+  return Math.max(0,Math.min(100,Math.floor((Number(t.elapsed)||0)/(target*60000)*100)));
+}
+function addTask(name,target,mode,countTarget=1){bossSequencePlayed=false;if(bossSequenceTimer)clearTimeout(bossSequenceTimer);$("victory").classList.remove("show");tasks.push({id:Date.now()+Math.random(),name,target,mode,manualProgress:0,countProgress:0,countTarget,elapsed:0,running:false,startedAt:null,monster:makeMonster()});save();render()}
+function updateRunning(){let changed=false;tasks.forEach(t=>{if(t.running&&t.startedAt){t.elapsed+=Date.now()-t.startedAt;t.startedAt=Date.now();if(t.elapsed>=t.target*60000){t.elapsed=t.target*60000;t.running=false;t.startedAt=null}changed=true}});if(changed){save();render()}}
+function toggle(id){let t=tasks.find(x=>x.id===id);if(!t)return;if(t.running){t.elapsed+=Date.now()-t.startedAt;t.running=false;t.startedAt=null}else{if(progress(t)>=100)return;t.running=true;t.startedAt=Date.now()}save();render()}
+
+let bossSequencePlayed = tasks.length > 0 && tasks.every(t => progress(t) >= 100);
+let bossSequenceTimer = null;
+
+function render() {
+  const completed = tasks.filter(t => progress(t) >= 100).length;
+  const total = tasks.length;
+  const focus = tasks.reduce((a, t) => a + (Number(t.elapsed) || 0), 0);
+  const allDone = total > 0 && completed === total;
+  const active = tasks.find(t => progress(t) < 100);
+  const stage = $("battleStage");
+
+  if ($("progressText")) $("progressText").textContent = `${completed} / ${total}`;
+  if ($("overall")) $("overall").style.width = (total ? completed / total * 100 : 0) + "%";
+  $("killed").textContent = completed;
+  $("focused").textContent = mins(focus) + "분";
+  $("remaining").textContent = total - completed;
+
+  // 배경에 모든 퀘스트의 개별 진행도 표시
+  const backdrop = $("questProgressBackdrop");
+  backdrop.innerHTML = total ? `
+    <div class="quest-progress-heading">QUEST PROGRESS · ${completed}/${total}</div>
+    ${tasks.map(t => {
+      const p = progress(t);
+      return `<div class="quest-progress-item ${p >= 100 ? "is-complete" : ""}">
+        <div class="quest-progress-label"><span>${escapeHtml(t.name)}</span><span>${p}%</span></div>
+        <div class="quest-progress-track"><div style="width:${p}%"></div></div>
+      </div>`;
+    }).join("")}
+  ` : "";
+  backdrop.style.display = total ? "flex" : "none";
+
+  if (active && !allDone) {
+    const enemyElement = document.querySelector(".enemy-area");
+    if (enemyElement) enemyElement.classList.remove("enemy-exit", "enemy-enter");
+    stage.classList.remove("no-enemy", "final-boss-mode");
+    stage.classList.remove("boss-intro", "boss-strike", "boss-defeated");
+    const p = progress(active);
+    const hp = 100 - p;
+
+    $("battleName").textContent = `${active.monster.n.toUpperCase()} · LV.01`;
+    $("battleMonster").innerHTML = sprite(active.monster.type, active.monster.c);
+    $("battleHp").style.width = hp + "%";
+    $("battleHpText").textContent = `HP ${hp} / 100`;
+    $("battleQuestName").textContent = active.name;
+    $("battleProgressText").textContent = p + "%";
+    $("battleProgress").style.width = p + "%";
+    $("battleStatus").textContent = active.running ? "⚔ IN BATTLE · ATTACKING" : "READY FOR BATTLE";
+    $("stageNumber").textContent = `STAGE ${String(completed + 1).padStart(2, "0")}`;
+    stage.classList.toggle("is-fighting", !!active.running);
+  } else if (allDone) {
+    stage.classList.add("no-enemy", "final-boss-mode");
+    stage.classList.remove("is-fighting");
+    $("battleMonster").innerHTML = "";
+    $("battleHp").style.width = "0%";
+    $("battleHpText").textContent = "BOSS DEFEATED";
+    $("battleName").textContent = "FINAL BOSS";
+    $("battleQuestName").textContent = "오늘의 모든 퀘스트를 정복했습니다!";
+    $("battleProgressText").textContent = "100%";
+    $("battleProgress").style.width = "100%";
+    $("battleStatus").textContent = "FINAL ENCOUNTER";
+    $("stageNumber").textContent = "FINAL STAGE";
+    if (!bossSequencePlayed) startBossExecution();
+    else {
+      $("finalBossHp").style.width = "0%";
+      $("finalBossHpText").textContent = "HP 0% · DEFEATED";
+      $("finalBossCaption").textContent = "이미 정복한 던전입니다.";
+      stage.classList.add("boss-defeated");
+    }
+  } else {
+    stage.classList.add("no-enemy");
+    stage.classList.remove("is-fighting", "final-boss-mode", "boss-intro", "boss-strike", "boss-defeated");
+    $("battleMonster").innerHTML = "";
+    $("battleHp").style.width = "0%";
+    $("battleHpText").textContent = "NO ENEMY";
+    $("battleName").textContent = "NO ACTIVE QUEST";
+    $("battleQuestName").textContent = "새로운 모험을 기다리는 중";
+    $("battleProgressText").textContent = "0%";
+    $("battleProgress").style.width = "0%";
+    $("battleStatus").textContent = "READY FOR ADVENTURE";
+    $("stageNumber").textContent = "STAGE --";
+  }
+
+  // 퀘스트 카드 목록
+  $("questList").innerHTML = tasks.length ? tasks.map(t => {
+    const p = progress(t);
+    const left = Math.max(0, t.target * 60000 - t.elapsed);
+    const running = t.running;
+    const targetLabel = `${Math.floor(t.target / 60) ? Math.floor(t.target / 60) + "시간 " : ""}${t.target % 60}분`;
+    return `
+      <article class="quest">
+        <div class="sprite">${sprite(t.monster.type, t.monster.c)}</div>
+        <div>
+          <div class="quest-title">${escapeHtml(t.name)}</div>
+          <div class="quest-meta">${t.monster.n} · ${t.mode === "manual" ? "직접 진행도 설정" : t.mode === "count" ? `횟수 진행 ${t.countProgress}/${t.countTarget}회` : `목표 집중 ${targetLabel}`} · ${p >= 100 ? "QUEST DEFEATED" : p + "% 진행"}</div>
+          <div class="hp-line"><span>QUEST PROGRESS</span><b>${p}%</b></div>
+          <div class="hp"><div style="width:${p}%"></div></div>
+          ${t.mode === "count" && p < 100 ? `
+            <div style="display:flex;align-items:center;gap:10px;margin-top:12px"><button class="smallbtn" data-action="count-up" data-id="${t.id}" style="background:var(--blue);color:#fff">+1 진행</button><b style="font-size:12px">${t.countProgress} / ${t.countTarget}</b><span style="font-size:11px;color:var(--muted)">1회 완료할 때마다 +1</span></div>` : ""}
+          ${t.mode === "manual" && p < 100 ? `
+            <div style="display:flex;align-items:center;gap:10px;margin-top:12px">
+              <input aria-label="퀘스트 진행도" data-action="progress" data-id="${t.id}" type="range" min="0" max="100" value="${p}" style="flex:1;accent-color:var(--blue)">
+              <b class="progress-number" style="font-size:12px;min-width:36px">${p}%</b>
+            </div>` : ""}
+        </div>
+        <div class="quest-actions">
+          ${t.mode === "timer" ? `<span class="timer">${fmt(left)}</span>` : ""}
+          ${p >= 100 ? '<span class="smallbtn">처치 완료</span>' : t.mode === "timer" ? `<button class="smallbtn ${running ? "pause" : ""}" data-action="toggle" data-id="${t.id}">${running ? "일시정지" : "집중 시작"}</button>` : t.mode === "manual" ? '<span class="smallbtn">슬라이더로 조절</span>' : '<span class="smallbtn">횟수로 진행</span>'}
+          <button class="smallbtn delete" title="퀘스트 삭제" data-action="delete" data-id="${t.id}">✕</button>
+        </div>
+      </article>`;
+  }).join("") : '<div class="empty">아직 퀘스트가 없습니다.<br>첫 번째 퀘스트를 추가해 모험을 시작하세요.</div>';
+
+  $("boss").classList.toggle("show", allDone);
+  if (allDone) {
+    $("bossHp").style.width = "0%";
+    $("finishBtn").disabled = true;
+    $("finishBtn").textContent = "DEFEATED";
+  } else {
+    $("bossHp").style.width = "100%";
+    $("finishBtn").disabled = false;
+    $("finishBtn").textContent = "⚡ FINAL STRIKE";
+  }
+}
+
+function startBossExecution() {
+  if (bossSequencePlayed) return;
+  bossSequencePlayed = true;
+  const stage = $("battleStage");
+  const hp = $("finalBossHp");
+  const hpText = $("finalBossHpText");
+  const caption = $("finalBossCaption");
+  const bossSprite = $("finalBossSprite");
+  if (bossSequenceTimer) clearTimeout(bossSequenceTimer);
+
+  stage.classList.remove("boss-intro", "boss-strike", "boss-defeated");
+  hp.style.transition = "none";
+  hp.style.width = "100%";
+  hpText.textContent = "HP 100%";
+  caption.textContent = "최종 보스가 나타났다!";
+  bossSprite.textContent = "🐉";
+  void stage.offsetWidth;
+  stage.classList.add("boss-intro");
+
+  bossSequenceTimer = setTimeout(() => {
+    caption.textContent = "모든 노력을 모아 마지막 일격!";
+    stage.classList.add("boss-strike");
+  }, 850);
+  bossSequenceTimer = setTimeout(() => {
+    stage.classList.add("boss-defeated");
+    hp.style.transition = "width 1s ease-out";
+    hp.style.width = "0%";
+    hpText.textContent = "HP 0% · DEFEATED";
+    caption.textContent = "FINAL BOSS DEFEATED!";
+  }, 1550);
+  bossSequenceTimer = setTimeout(() => {
+    $("victoryText").textContent = `퀘스트 ${tasks.length}개 완료 · 총 집중 ${mins(tasks.reduce((a,t) => a + (Number(t.elapsed) || 0), 0))}분`;
+    $("victory").classList.add("show");
+  }, 2700);
+}
+
+let monsterTransitionTimer = null;
+function transitionToNextMonster() {
+  if (monsterTransitionTimer) clearTimeout(monsterTransitionTimer);
+  const stage = $("battleStage");
+  const enemy = document.querySelector(".enemy-area");
+  const nextTaskExists = tasks.some(t => progress(t) < 100);
+
+  // 현재 적이 화면에 있을 때만 퇴장 연출
+  if (!stage.classList.contains("no-enemy") && enemy) {
+    enemy.classList.remove("enemy-enter");
+    enemy.classList.add("enemy-exit");
+    monsterTransitionTimer = setTimeout(() => {
+      enemy.classList.remove("enemy-exit", "enemy-enter");
+      render();
+      const nextEnemy = document.querySelector(".enemy-area");
+      if (nextTaskExists && nextEnemy && !stage.classList.contains("no-enemy")) {
+        nextEnemy.classList.add("enemy-enter");
+        setTimeout(() => nextEnemy.classList.remove("enemy-enter"), 520);
+      }
+    }, 380);
+  } else {
+    render();
+    const nextEnemy = document.querySelector(".enemy-area");
+    if (nextTaskExists && nextEnemy && !stage.classList.contains("no-enemy")) {
+      nextEnemy.classList.add("enemy-enter");
+      setTimeout(() => nextEnemy.classList.remove("enemy-enter"), 520);
+    }
+  }
+}
+
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function updateModeFields(){const mode=$("modeInput").value;$("timeTargetLabel").style.display=mode==="timer"?"flex":"none";$("countTargetLabel").style.display=mode==="count"?"flex":"none";}
+$("modeInput").addEventListener("change",updateModeFields);updateModeFields();
+$("addForm").addEventListener("submit",e=>{e.preventDefault();let name=$("taskInput").value.trim(),hours=Math.max(0,Math.min(10,Number($("hoursInput").value)||0)),minutes=Math.max(0,Math.min(59,Number($("minutesInput").value)||0)),target=hours*60+minutes,mode=$("modeInput").value,countTarget=Math.max(1,Math.min(1000,Math.floor(Number($("countTargetInput").value)||1)));if(name){if(mode==="timer"&&target<1){alert("목표 시간을 1분 이상 설정해 주세요.");return}addTask(name,Math.max(1,target),mode,countTarget);$("taskInput").value="";$("taskInput").focus()}});
+$("questList").addEventListener("input",e=>{
+  const el=e.target.closest('input[data-action="progress"]');
+  if(!el)return;
+  const t=tasks.find(x=>x.id===Number(el.dataset.id));
+  if(!t)return;
+  t.manualProgress=Number(el.value);
+  save();
+  const card=el.closest(".quest");
+  if(card){
+    card.querySelector(".hp>div").style.width=t.manualProgress+"%";
+    card.querySelector(".hp-line b").textContent=t.manualProgress+"%";
+    card.querySelector(".progress-number").textContent=t.manualProgress+"%";
+  }
+  updateSummary();
+});
+function updateSummary(){
+  const completed=tasks.filter(t=>progress(t)>=100).length;
+  const total=tasks.length;
+  const focus=tasks.reduce((a,t)=>a+(Number(t.elapsed)||0),0);
+  $("killed").textContent=completed;
+  $("focused").textContent=mins(focus)+"분";
+  $("remaining").textContent=total-completed;
+  const backdrop=$("questProgressBackdrop");
+  backdrop.innerHTML=total?`
+    <div class="quest-progress-heading">QUEST PROGRESS · ${completed}/${total}</div>
+    ${tasks.map(t=>{const p=progress(t);return `<div class="quest-progress-item ${p>=100?"is-complete":""}">
+      <div class="quest-progress-label"><span>${escapeHtml(t.name)}</span><span>${p}%</span></div>
+      <div class="quest-progress-track"><div style="width:${p}%"></div></div>
+    </div>`}).join("")}`:"";
+  backdrop.style.display=total?"flex":"none";
+  const active=tasks.find(t=>progress(t)<100);
+  if(active){
+    const p=progress(active);
+    $("battleHp").style.width=(100-p)+"%";
+    $("battleHpText").textContent=`HP ${100-p} / 100`;
+    $("battleQuestName").textContent=active.name;
+    $("battleProgressText").textContent=p+"%";
+    $("battleProgress").style.width=p+"%";
+    $("battleStatus").textContent=active.running?"⚔ IN BATTLE · ATTACKING":"READY FOR BATTLE";
+  }
+  if(total>0 && completed===total) render();
+}
+$("questList").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-action]");
+  if(!b)return;
+  const id=Number(b.dataset.id);
+  if(b.dataset.action==="toggle") toggle(id);
+  if(b.dataset.action==="count-up"){const t=tasks.find(x=>x.id===id);if(t&&t.mode==="count"&&progress(t)<100){t.countProgress=Math.min(t.countTarget,(Number(t.countProgress)||0)+1);save();render();}}
+  if(b.dataset.action==="delete"){
+    const t=tasks.find(x=>x.id===id);
+    if(t?.running){t.elapsed+=Date.now()-t.startedAt;t.running=false;t.startedAt=null}
+    const wasActive=tasks.find(x=>progress(x)<100)?.id===id;
+    tasks=tasks.filter(x=>x.id!==id);
+    // 퀘스트를 삭제해 전체 완료 상태가 되었다면 자동 보스 연출은 실행하지 않음
+    if(tasks.length===0 || tasks.some(x=>progress(x)<100)) bossSequencePlayed=false;
+    save();
+    if(wasActive) transitionToNextMonster(); else render();
+  }
+});
+$("finishBtn").addEventListener("click",()=>{
+  if(tasks.length && tasks.every(t=>progress(t)>=100)) startBossExecution();
+});
+$("closeVictory").addEventListener("click",()=>{$("victory").classList.remove("show")});
+$("today").textContent=new Intl.DateTimeFormat("ko-KR",{year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(new Date());
+render();tick=setInterval(updateRunning,1000);
+</script>
+</body></html>
